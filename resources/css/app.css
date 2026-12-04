@@ -5,7 +5,40 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Palet bawaan Tailwind dimatikan agar hanya warna token di bawah yang bisa dipakai (PRD 7.3). */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-*: initial;
+    --color-white: #ffffff;
+
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-text: #111827;
+    --color-text-secondary: #4b5563;
+    --color-text-muted: #6b7280;
+    --color-surface: #f9fafb;
+    --color-border: #e5e7eb;
+    --color-border-strong: #6b7280;
+
+    --color-brand-50: #eff4ff;
+    --color-brand-200: #c7d7fb;
+    --color-brand-600: #1d4ed8;
+    --color-brand-700: #1e40af;
+
+    --color-danger-50: #fef2f2;
+    --color-danger-200: #fecaca;
+    --color-danger-600: #b91c1c;
+
+    --color-status-present: #166534;
+    --color-status-present-bg: #dcfce7;
+    --color-status-late: #92400e;
+    --color-status-late-bg: #fef3c7;
+    --color-status-absent: #991b1b;
+    --color-status-absent-bg: #fee2e2;
+    --color-status-leave: #1e40af;
+    --color-status-leave-bg: #dbeafe;
+    --color-status-neutral: #374151;
+    --color-status-neutral-bg: #f3f4f6;
+
+    --radius-control: 0.375rem;
+    --radius-card: 0.5rem;
 }
