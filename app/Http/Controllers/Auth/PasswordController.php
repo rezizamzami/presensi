@@ -27,6 +27,8 @@ class PasswordController extends Controller
             'must_change_password' => false,
         ])->save();
 
+        $request->session()->regenerate();
+
         return redirect('/')->with('status', 'Password berhasil diganti.');
     }
 }
