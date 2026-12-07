@@ -22,11 +22,11 @@
                 @csrf
                 @method('PUT')
 
-                <x-form-field id="current_password" label="Password lama" :error="$errors->first('current_password')">
+                <x-form-field id="current_password" :label="$forced ? 'Password awal dari administrator' : 'Password lama'" :error="$errors->first('current_password')">
                     <x-input type="password" name="current_password" autocomplete="current-password" required autofocus />
                 </x-form-field>
 
-                <x-form-field id="password" label="Password baru" help="Minimal 8 karakter." :error="$errors->first('password')">
+                <x-form-field id="password" label="Password baru" help="Minimal 8 karakter. Boleh ditempel dari pengelola password." :error="$errors->first('password')">
                     <x-input type="password" name="password" autocomplete="new-password" required />
                 </x-form-field>
 
@@ -34,7 +34,7 @@
                     <x-input type="password" name="password_confirmation" autocomplete="new-password" required />
                 </x-form-field>
 
-                <x-button type="submit" class="w-full">{{ $forced ? 'Buat password baru' : 'Simpan password' }}</x-button>
+                <x-button type="submit" class="w-full">Simpan password</x-button>
             </form>
 
             @if ($forced)
