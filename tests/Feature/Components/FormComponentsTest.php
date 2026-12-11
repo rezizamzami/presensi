@@ -29,3 +29,27 @@ it('omits aria-describedby and aria-invalid when there is no help or error', fun
     $html->assertDontSee('aria-describedby', false)
         ->assertDontSee('aria-invalid', false);
 });
+
+// HTML awal harus tetap type="password" agar password tersembunyi walau JavaScript gagal dimuat.
+it('adds an accessible show/hide toggle only to password inputs', function () {
+    $password = $this->blade(
+        '<x-form-field id="password" label="Password">'
+        .'<x-input name="password" type="password" />'
+        .'</x-form-field>'
+    );
+
+    $password->assertSee('type="password"', false)
+        ->assertSee('type="button"', false)
+        ->assertSee('aria-label="Tampilkan password"', false)
+        ->assertSee('aria-controls="password"', false)
+        ->assertSee('aria-pressed="false"', false);
+
+    $text = $this->blade(
+        '<x-form-field id="nama" label="Nama">'
+        .'<x-input name="nama" />'
+        .'</x-form-field>'
+    );
+
+    $text->assertDontSee('aria-pressed', false)
+        ->assertDontSee('type="button"', false);
+});

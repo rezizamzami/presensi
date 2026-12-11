@@ -68,7 +68,7 @@ class DemoSeeder extends Seeder
             $workDays = $schedule->work_days;
             $workdayList = $this->workdaysBetween(self::PERIOD_START, '2026-10-30', $workDays, $holidays);
 
-            $items = $this->seedEmployees($this->seedStructure(), $workdayList);
+            $items = $this->seedEmployees($this->seedStructure(), $workdayList, $admin);
             $coverage = $this->seedLeaves($items, $admin, $workDays, $holidays);
             $rows = $this->seedAttendance($items, $coverage, $schedule, $workDays, $holidays);
 
@@ -129,11 +129,11 @@ class DemoSeeder extends Seeder
     }
 
     /** @return list<array{employee: Employee, user: ?User, profile: array}> */
-    private function seedEmployees(array $structure, array $workdayList): array
+    private function seedEmployees(array $structure, array $workdayList, User $admin): array
     {
         $schedule = WorkSchedule::where('is_default', true)->firstOrFail();
 
-        $profiles = $this->specialProfiles();
+        $profiles = $this->specialProfiles($admin);
         for ($i = 0; $i < self::RANDOM_EMPLOYEES; $i++) {
             $profiles[] = $this->randomProfile($i, $workdayList);
         }
@@ -149,7 +149,7 @@ class DemoSeeder extends Seeder
 
             $user = null;
             if ($profile['account']) {
-                $user = User::factory()->create([
+                $user = $profile['user'] ?? User::factory()->create([
                     'name' => $name,
                     'email' => $this->uniqueEmail($name, $usedEmails),
                 ]);
@@ -185,9 +185,11 @@ class DemoSeeder extends Seeder
     }
 
     /** Profil kasus tepi PRD 5.6. Sisanya acak. */
-    private function specialProfiles(): array
+    private function specialProfiles(User $admin): array
     {
         return [
+            // Admin juga pegawai: akun tanpa data pegawai aktif ditolak saat login.
+            $this->profile(['name' => $admin->name, 'user' => $admin]),
             // Akun demo utama, sama dengan prototipe.
             $this->profile(['name' => 'Rizky Fadhillah', 'late' => 0.05, 'early' => 0.03, 'absent' => 0.0, 'missing' => 0.0]),
             // Hadir 0 padahal hari kerja efektif lebih dari 0.
@@ -249,6 +251,7 @@ class DemoSeeder extends Seeder
     {
         return $overrides + [
             'name' => null,
+            'user' => null,
             'join' => null,
             'end' => null,
             'account' => true,
